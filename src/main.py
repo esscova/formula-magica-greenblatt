@@ -44,7 +44,7 @@ class Fundamentus(IndicadoresFinanceirosAbs):
             "disponibilidades": float(linha["Disponibilidades"]),
             "ativo_total": float(linha["Ativo"]),
             "ativo_circulante": float(linha["Ativo_Circulante"]),
-            "liquidez_corrente": float(linha["Liquidez_Corr"]),
+            "liquidez_corrente": float(linha["Liquidez_Corr"])/100,
             "volume_medio_2m": float(linha["Vol_med_2m"]),
         }
         faltando = [c for c in self.CAMPOS_OBRIGATORIOS if pd.isna(registro[c])]
