@@ -5,7 +5,7 @@ DADOS SINTETICOS PARA TESTES
 import pandas as pd
 import pytest
 
-from formula_magica.core.contrato import COLUNAS_FONTE
+from formula_magica.core.contrato import COLUNAS_FONTE, Fonte
 
 def linha(papel, roic, ey, volume=5e6, setor="Madeira e Papel", empresa=None,
           disp=50.0, ebit=None, capital=1000.0):
@@ -47,7 +47,7 @@ def bruto_1412():
     return df
 
 
-class FonteFalsa:
+class FonteFalsa(Fonte):
     def __init__(self, df):
         self.df = df
 
