@@ -1,9 +1,7 @@
-"""Ponto de composição: o ÚNICO arquivo que conhece fontes e saídas concretas.
-
-Para trocar a fonte ou adicionar uma saída, mexa aqui (e só aqui).
+"""
+PONTO DE COMPOSICAO
 """
 from __future__ import annotations
-
 import argparse
 
 from .core.config import Config
@@ -11,7 +9,6 @@ from .core.servico import executar
 from .fontes.fundamentus import FonteFundamentus
 from .fontes.snapshots import ArmazenamentoCSV, FonteSnapshot
 from .saidas.terminal import SaidaTerminal
-
 
 def montar_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="formula-magica", description="Fórmula Mágica (B3)")
@@ -24,7 +21,6 @@ def montar_parser() -> argparse.ArgumentParser:
     p.add_argument("--sem-filtro-liquidez", action="store_true")
     return p
 
-
 def main(argv: list[str] | None = None) -> None:
     a = montar_parser().parse_args(argv)
     config = Config(top_n=a.top, usar_filtro_liquidez=not a.sem_filtro_liquidez)
@@ -34,7 +30,6 @@ def main(argv: list[str] | None = None) -> None:
     armazenamento = ArmazenamentoCSV(a.pasta_snapshots) if (a.salvar and not a.snapshot) else None
 
     executar(fonte, saidas, config, armazenamento)
-
 
 if __name__ == "__main__":
     main()
