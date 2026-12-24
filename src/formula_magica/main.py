@@ -9,6 +9,7 @@ from .core.servico import executar
 from .fontes.fundamentus import FonteFundamentus
 from .fontes.snapshots import ArmazenamentoCSV, FonteSnapshot
 from .saidas.terminal import SaidaTerminal
+from .saidas.html import SaidaHTML
 
 def montar_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="formula-magica", description="Fórmula Mágica (B3)")
@@ -27,6 +28,10 @@ def main(argv: list[str] | None = None) -> None:
 
     fonte = FonteSnapshot(a.snapshot) if a.snapshot else FonteFundamentus(setor_id=a.setor)
     saidas = [SaidaTerminal()]
+    
+    if a.html:
+        saidas.append(SaidaHTML(a.html))
+
     armazenamento = ArmazenamentoCSV(a.pasta_snapshots) if (a.salvar and not a.snapshot) else None
 
     executar(fonte, saidas, config, armazenamento)
