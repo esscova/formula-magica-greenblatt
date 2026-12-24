@@ -1,20 +1,24 @@
 [project]
 name = "formula-magica"
 version = "0.1.0"
-description = "Add your description here"
+description = "Ranking da Fórmula Mágica de Greenblatt para ações da B3"
 readme = "README.md"
+license = "MIT"
+authors = [{ name = "Wellington Moreira dos Santos" }]
 requires-python = ">=3.10"
 dependencies = [
     "fundamentus>=0.3.2",
-    "matplotlib>=3.10.9",
     "pandas>=2.3.3",
-    "scipy>=1.15.3",
-    "yfinance>=1.8.0",
 ]
 
 [dependency-groups]
 dev = [
     "pytest>=9.2.0",
+]
+notebooks = [
+    "matplotlib>=3.10.9",
+    "scipy>=1.15.3",
+    "yfinance>=1.9.0",
 ]
 
 [build-system]
