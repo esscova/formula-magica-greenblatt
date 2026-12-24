@@ -15,7 +15,7 @@ Você precisa do [uv](https://docs.astral.sh/uv/) instalado. Ele cuida do Python
 dependências. Depois, dentro da pasta do projeto:
 
 ```bash
-uv sync --extra fundamentus
+uv sync
 ```
 
 ## Usar
@@ -36,6 +36,7 @@ uv run formula-magica --setor 10 --top 10
 uv run formula-magica --setor 21 --salvar --html ranking.html
 
 # refazer o ranking de uma coleta guardada, sem acessar o site
+# (o arquivo é criado pela opção --salvar)
 uv run formula-magica --snapshot dados/snapshots/snapshot_2026-12-14.csv
 ```
 
@@ -136,5 +137,12 @@ Essa mesma lista aparece na biblioteca com `fundamentus.print_setores()`.
 
 O projeto separa as regras (`core/`) de onde os dados vêm (`fontes/`) e de como o resultado
 é mostrado (`saidas/`), de modo que dá para trocar uma fonte ou criar uma saída nova sem
-alterar as regras. O arquivo `main.py` é o único que liga essas peças. Os testes rodam com
-`uv run pytest`.
+alterar as regras. O arquivo `main.py` é o único que liga essas peças.
+
+- Testes: `uv run pytest`
+- A pasta `notebooks/` guarda os estudos que deram origem ao projeto. Para rodá-los,
+  instale as bibliotecas extras com `uv sync --group notebooks`.
+
+## Licença
+
+MIT. Veja o arquivo [LICENSE](LICENSE).
