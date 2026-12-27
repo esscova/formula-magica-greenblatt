@@ -15,11 +15,7 @@ dependencies = [
 dev = [
     "pytest>=9.2.0",
 ]
-notebooks = [
-    "matplotlib>=3.10.9",
-    "scipy>=1.15.3",
-    "yfinance>=1.9.0",
-]
+notebooks = []
 
 [build-system]
 requires = ["hatchling"]
