@@ -37,8 +37,13 @@ uv run formula-magica --setor 21 --salvar --html ranking.html
 
 # refazer o ranking de uma coleta guardada, sem acessar o site
 # (o arquivo é criado pela opção --salvar)
-uv run formula-magica --snapshot dados/snapshots/snapshot_2026-12-14.csv
+uv run formula-magica --snapshot dados/snapshots/snapshot_2026-12-23.csv
 ```
+
+Não quer esperar a coleta? Baixe o
+[snapshot de exemplo](https://github.com/esscova/data-pecunia/blob/main/Formula%20Magica%20de%20Greenblatt/dados/snapshots/snapshot_2026-12-23.csv)
+(setor Madeira e Papel, coletado em 23/12/2026) para a pasta `dados/snapshots/` e use a opção
+`--snapshot`, como no último exemplo acima.
 
 | Opção | O que faz |
 |---|---|
@@ -133,16 +138,43 @@ Essa mesma lista aparece na biblioteca com `fundamentus.print_setores()`.
 - Confira os termos de uso do Fundamentus antes de automatizar a coleta.
 - Este projeto é um exercício de estudo e não é recomendação de investimento.
 
+## Estudo que deu origem ao projeto
+
+O raciocínio completo, passo a passo (coleta, verificação das contas, capital empregado pela
+definição de Greenblatt, ranking e comparação do ROIC calculado com o da fonte), está em um
+notebook narrativo do repositório [data-pecunia](https://github.com/esscova/data-pecunia),
+que reúne meus estudos de finanças e contabilidade com Python:
+
+- [Fórmula Mágica de Joel Greenblatt aplicada à B3](https://github.com/esscova/data-pecunia/tree/main/Formula%20Magica%20de%20Greenblatt)
+
+Este repositório é a versão em aplicativo desse estudo: as mesmas regras, organizadas para
+que a fonte de dados e a forma de exibição possam ser trocadas.
+
+## Referências
+
+- GREENBLATT, Joel. *The Little Book That Still Beats the Market*. Wiley, 2010.
+- Projeto de referência [formulaMagicaDeJoelComPython](https://github.com/GabrielCasemiro/formulaMagicaDeJoelComPython), de Gabriel Casemiro.
+- Documentação da biblioteca [fundamentus](https://pypi.org/project/fundamentus/).
+
 ## Para quem quiser mexer no código
 
 O projeto separa as regras (`core/`) de onde os dados vêm (`fontes/`) e de como o resultado
 é mostrado (`saidas/`), de modo que dá para trocar uma fonte ou criar uma saída nova sem
-alterar as regras. O arquivo `main.py` é o único que liga essas peças.
-
-- Testes: `uv run pytest`
-- A pasta `notebooks/` guarda os estudos que deram origem ao projeto. Para rodá-los,
-  instale as bibliotecas extras com `uv sync --group notebooks`.
+alterar as regras. O arquivo `main.py` é o único que liga essas peças. Os testes rodam com
+`uv run pytest`.
 
 ## Licença
 
 MIT. Veja o arquivo [LICENSE](LICENSE).
+
+## Autor
+
+**Wellington M. Santos**, Cientista de Dados
+
+[LinkedIn](https://www.linkedin.com/in/wellington-moreira-santos) · [GitHub](https://github.com/esscova) · [Contato](mailto:wsantos08@hotmail.com)
+
+---
+
+> Projeto desenvolvido para estudos e composição de portfólio, a partir do estudo publicado no
+> repositório [data-pecunia](https://github.com/esscova/data-pecunia);
+> com auxílio do Claude Anthropic para revisões e estruturação.
