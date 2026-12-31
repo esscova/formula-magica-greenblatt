@@ -1,6 +1,6 @@
 # FÓRMULA MÁGICA (B3)
 
-Aplicação em linha de comando (CLI) que ranqueia as ações líquidas da B3 pela Fórmula Mágica de Joel Greenblatt, combinando *earnings yield* e ROIC sobre dados fundamentalistas coletados do Fundamentus e armazenados localmente em SQLite.
+Aplicação Python (CLI e Dashboard Web) que ranqueia as ações líquidas da B3 pela Fórmula Mágica de Joel Greenblatt, combinando *earnings yield* e ROIC sobre dados fundamentalistas coletados do Fundamentus e armazenados localmente em SQLite.
 
 ## COMO INSTALAR
 
@@ -21,16 +21,38 @@ uv sync
 
 ## COMO USAR
 
-Para o ranqueamento padrão (Top 20 ações com liquidez mínima de R$ 1 milhão/dia), execute:
+A aplicação pode ser usada tanto pelo **Dashboard Web (Streamlit)** quanto pela **Linha de Comando (CLI)**. Ambos compartilham o mesmo motor de cálculo e o mesmo banco SQLite (`data/magic_formula.db`).
+
+### DASHBOARD WEB (STREAMLIT)
+
+<p align='center'><img src='assets/ui-streamlit.png' alt='Execução da Dashboard da Fórmula Mágica'><p>
+
+Para abrir a interface visual interativa no navegador:
+
+```bash
+uv run streamlit run src/magic_formula/interfaces/dashboard.py
+```
+
+> **Dica no Windows:** se o comando retornar erro de *trampoline* ao executar o `.exe` (`Failed to canonicalize script path`), execute via módulo Python:
+> `uv run python -m streamlit run src/magic_formula/interfaces/dashboard.py`
+
+No dashboard você pode:
+- Ajustar na barra lateral a liquidez média mínima, o tamanho da carteira (**Top N**) e a exigência de patrimônio líquido positivo;
+- Alternar entre o snapshot de hoje, forçar uma nova coleta no Fundamentus ou consultar snapshots históricos salvos no SQLite;
+- Explorar gráficos interativos (dispersão *Earnings Yield* × ROIC, composição do *score*, comparação frente às medianas e matriz de correlação de Spearman);
+- Baixar o Top N ou o universo elegível completo em CSV.
+
+### LINHA DE COMANDO (CLI)
+
+<p align="center"><img src="assets/cli.png" alt="Execução da CLI da Fórmula Mágica"></p>
+
+Para o ranqueamento padrão no terminal (Top 20 ações com liquidez mínima de R$ 1 milhão/dia):
 
 ```bash
 uv run magic-formula run
 ```
 
-> **Dica no Windows:** se o comando acima retornar erro de *trampoline* ao executar o `.exe` (`Failed to canonicalize script path`), execute via módulo Python:
-> `uv run python -m magic_formula.interfaces.cli run`
-
-### EXEMPLOS DE USO
+*(No Windows, caso ocorra erro no `.exe`, use `uv run python -m magic_formula.interfaces.cli run`.)*
 
 ```bash
 # Personalizar quantidade de ações (Top 10) e liquidez mínima (R$ 5 milhões/dia)
@@ -52,18 +74,16 @@ uv run magic-formula collect
 uv run magic-formula history
 ```
 
-Por padrão, os snapshots são salvos em `data/magic_formula.db`. Na primeira execução do dia a aplicação coleta os dados do Fundamentus; nas seguintes, reutiliza o snapshot salvo localmente (a menos que `--refresh` seja informado).
+Na primeira execução do dia a aplicação coleta os dados do Fundamentus e salva em `data/magic_formula.db`; nas seguintes, reutiliza o snapshot local (a menos que `--refresh` ou o botão de atualização do dashboard sejam acionados).
 
 ## COMO INTERPRETAR O RESULTADO
 
-<p align='center'><img src='assets/cli.png'><p>
-
-A saída no terminal é dividida em três blocos:
+Tanto a CLI quanto o Dashboard exibem os resultados a partir de três blocos principais (com gráficos interativos adicionais na interface web):
 
 1. **Funil de Elegibilidade:** exibe quantos papéis sobrevivem a cada etapa de filtragem até chegar ao total de empresas únicas elegíveis.
 2. **Medianas (Universo vs. Top N):** compara o *earnings yield* e o ROIC medianos do universo elegível com os da carteira selecionada no topo.
 3. **Tabela de Ranking:**
-   - **#:** posição final na Fórmula Mágica.
+   - **# / Rank:** posição final na Fórmula Mágica.
    - **Papel:** código da ação negociada na B3 (mantendo apenas o papel mais líquido por empresa).
    - **Cotação:** preço de referência do papel no momento da coleta.
    - **EV/EBIT:** múltiplo que relaciona o valor da firma (*Enterprise Value*) ao lucro operacional (EBIT).
@@ -88,7 +108,7 @@ A saída no terminal é dividida em três blocos:
 - Confira os termos de uso do Fundamentus antes de automatizar a coleta.
 - Este projeto é um exercício de estudo e não constitui recomendação de investimento.
 
-## ORIGEM AO PROJETO
+## ORIGEM DO PROJETO
 
 O raciocínio completo, passo a passo (coleta, inspeção dos dados, filtragem, ranqueamento, matriz de correlação e limitações), está documentado em um notebook narrativo no repositório [data-pecunia](https://github.com/esscova/data-pecunia), que reúne meus estudos de finanças e contabilidade com Python:
 
@@ -106,11 +126,13 @@ Este repositório é a versão em aplicativo desse estudo: as mesmas regras, org
 
 O projeto segue o layout `src/` separado em camadas:
 
-- `src/magic_formula/domain/`: regras puras da Fórmula Mágica, limpeza numérica e modelos canônicos (sem dependência de rede ou banco).
+- `src/magic_formula/domain/`: regras puras da Fórmula Mágica, limpeza numérica e modelos canônicos (sem dependência de rede, banco ou UI).
 - `src/magic_formula/ports/`: contratos (`Protocol`) para provedores de dados e repositórios de snapshots.
 - `src/magic_formula/infrastructure/`: adaptador do Fundamentus (`FundamentusAdapter`), persistência em SQLite (`SqliteSnapshotRepository`) e exportadores CSV/JSON.
 - `src/magic_formula/application/`: serviço de orquestração (`ScreeningService`).
-- `src/magic_formula/interfaces/`: interface CLI em Typer + Rich (`cli.py`).
+- `src/magic_formula/interfaces/`:
+  - `cli.py`: interface de linha de comando em Typer + Rich;
+  - `dashboard.py`: interface web interativa em Streamlit + Plotly.
 
 Para rodar os testes e a verificação de código:
 
@@ -119,11 +141,11 @@ uv run python -m pytest
 uv run ruff check src tests
 ```
 
-## Licença
+## LICENÇA
 
 MIT. Veja o arquivo [LICENSE](LICENSE).
 
-## Autor
+## AUTOR
 
 **Wellington M. Santos**, Cientista de Dados
 
