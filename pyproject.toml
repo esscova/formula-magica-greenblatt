@@ -10,8 +10,10 @@ dependencies = [
     "fundamentus>=0.3.2",
     "lxml>=6.2.1",
     "pandas>=2.3.3",
+    "plotly>=7.3.0",
     "requests>=2.34.2",
     "rich>=15.0.0",
+    "streamlit>=1.65.0",
     "typer>=0.29.1",
 ]
 
